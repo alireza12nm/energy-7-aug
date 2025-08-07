@@ -1,0 +1,227 @@
+<div class="batel-bottom-nav-wrapper">
+  <div class="batel-bottom-nav" style="background: {{ section.settings.bg_color }}; height: {{ section.settings.nav_height }}px;">
+    {% for block in section.blocks %}
+      {% unless block.settings.is_center %}
+        <a href="{{ block.settings.link }}" class="nav-item" style="color: {{ section.settings.icon_color }};">
+          {% case block.settings.icon_type %}
+            {% when "home" %}
+              <svg width="{{ block.settings.icon_size }}" height="{{ block.settings.icon_size }}" viewBox="0 0 24 24" fill="none" stroke="#F2B705" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"></path></svg>
+            {% when "user" %}
+              <svg width="{{ block.settings.icon_size }}" height="{{ block.settings.icon_size }}" viewBox="0 0 24 24" fill="none" stroke="#F2B705" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-3-3.87M4 21v-2a4 4 0 0 1 3-3.87m9-2a4 4 0 1 0-8 0 4 4 0 0 0 8 0z"></path></svg>
+            {% when "wallet" %}
+              <svg width="{{ block.settings.icon_size }}" height="{{ block.settings.icon_size }}" viewBox="0 0 24 24" fill="none" stroke="#0f8bff" stroke-width="2"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"></path><path d="M20 7v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7h16z"></path><circle cx="16" cy="12" r="2"></circle></svg>
+            {% when "stack" %}
+              <svg width="{{ block.settings.icon_size }}" height="{{ block.settings.icon_size }}" viewBox="0 0 24 24" fill="none" stroke="#0f8bff" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            {% when "custom" %}
+              {% if block.settings.custom_icon != blank %}
+                <img src="{{ block.settings.custom_icon | image_url: width: 48 }}" alt="{{ block.settings.label }}" style="width: {{ block.settings.icon_size }}px; height: {{ block.settings.icon_size }}px;" />
+              {% endif %}
+          {% endcase %}
+          <span class="label">{{ block.settings.label }}</span>
+        </a>
+      {% endunless %}
+    {% endfor %}
+    
+{% for block in section.blocks %}
+  {% if block.settings.is_center %}
+    <a href="{{ block.settings.link }}" class="nav-item center"
+       style="width: {{ section.settings.center_size }}px; height: {{ section.settings.center_size }}px; position: absolute; left: 50%; transform: translateX(-50%); top: {{ section.settings.center_offset | plus: section.settings.center_vertical }}px;">
+      <span class="center-circle">
+        {% if block.settings.custom_icon != blank %}
+       <img src="{{ block.settings.custom_icon | image_url: width: 200 }}" alt="plus" style="width: 50px; height: 50px; object-fit: contain; display: block;" />
+        {% endif %}
+      </span>
+    </a>
+  {% endif %}
+{% endfor %}
+  </div>
+</div>
+
+<style>
+@media (min-width: 769px) {
+  .batel-bottom-nav-wrapper { display: none !important; }
+}
+
+.batel-bottom-nav-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+.batel-bottom-nav {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #fff;
+  border-top-left-radius: 100px;
+  border-top-right-radius: 100px;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+.batel-bottom-nav .nav-item {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  background: none;
+  border: none;
+}
+
+.batel-bottom-nav .nav-item.center {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: none;
+  z-index: 2;
+}
+
+.center-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ 
+}
+
+.batel-bottom-nav .nav-item img, 
+.batel-bottom-nav .nav-item svg {
+  display: block;
+}
+
+.batel-bottom-nav .nav-item .label {
+  font-size: 10px;
+  margin-top: 4px;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Bottom Navigation",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "center_size",
+      "label": "Center Item Size (px)",
+      "min": 50,
+      "max": 90,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "nav_height",
+      "label": "Navigation Bar Height (px)",
+      "min": 50,
+      "max": 120,
+      "step": 2,
+      "default": 70
+    }
+      ,
+    {
+      "type": "range",
+      "id": "center_vertical",
+      "label": "Center Item Vertical Offset (px)",
+      "min": -80,
+      "max": 0,
+      "step": 1,
+      "default": -38
+    }
+  ],
+  
+  "blocks": [
+    {
+      "type": "nav_item",
+      "name": "Navigation Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Home"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "icon_type",
+          "label": "Icon Type",
+          "options": [
+            { "value": "home", "label": "Home" },
+            { "value": "user", "label": "User" },
+            { "value": "plus", "label": "Plus (Center)" },
+            { "value": "wallet", "label": "Wallet" },
+            { "value": "stack", "label": "Stack" },
+            { "value": "custom", "label": "Custom Icon" }
+          ],
+          "default": "home"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom Icon Image (if selected)"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_center",
+          "label": "Is Center Item?",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "icon_size",
+          "label": "Icon Size (px)",
+          "min": 18,
+          "max": 48,
+          "step": 2,
+          "default": 24
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Bottom Navigation",
+      "blocks": [
+        { "type": "nav_item", "settings": { "label": "Profile", "icon_type": "user", "link": "/account", "icon_size": 24 } },
+        { "type": "nav_item", "settings": { "label": "Wallet", "icon_type": "wallet", "link": "/wallet", "icon_size": 24 } },
+        { "type": "nav_item", "settings": { "label": "Add", "icon_type": "plus", "link": "/add", "is_center": true, "icon_size": 40, "custom_icon": "" } },
+        { "type": "nav_item", "settings": { "label": "Categories", "icon_type": "stack", "link": "/categories", "icon_size": 24 } },
+        { "type": "nav_item", "settings": { "label": "Home", "icon_type": "home", "link": "/", "icon_size": 24 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

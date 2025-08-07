@@ -1,0 +1,8 @@
+@media screen and (min-width: 750px) {
+  .page-width {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding-inline: 20px !important;  /* فقط فاصله افقی */
+    box-sizing: border-box !important;
+  }
+}

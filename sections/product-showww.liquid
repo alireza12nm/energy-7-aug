@@ -1,0 +1,1025 @@
+{% doc %}
+  @prompt
+    Create a horizontal product showcase section with grid layout. Left side: large promotional banner with image, title, subtitle, and call-to-action button. Right side: horizontal product cards with clean layout and proper spacing. Modern minimal design with good contrast, responsive for mobile and desktop. Product cards should have light clean background, rounded corners, and subtle shadows. Include settings for banner customization and product selection., پروداکت ها باید اقثی کنار هم باشند قابلیت اسلاید بار داشته باشه قابلیت تنظیم تعداد و سایز پروداکت ها, اوکی بنر سمت جپ کوچیک تر شود و لینک باتن برای shopw now و اگر میتونی برو تو کد تمم ادد تو کارت باتن که همون کویک ویو باتن هست تو کدام مسل اون بکن استایلشو
+
+{% enddoc %}
+{% assign ai_gen_id = section.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-product-showcase-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-showcase-banner-{{ ai_gen_id }} {
+    position: relative;
+    background-color: {{ section.settings.banner_bg_color }};
+    border-radius: {{ section.settings.banner_border_radius }}px;
+    overflow: hidden;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px;
+  }
+
+  .ai-showcase-banner-image-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;z-index: 1;
+  }
+
+  .ai-showcase-banner-placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    z-index: 1;
+  }
+
+  .ai-showcase-banner-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-showcase-banner-content-{{ ai_gen_id }} {
+    position: relative;
+    z-index: 2;
+    color: {{ section.settings.banner_text_color }};
+  }
+
+  .ai-showcase-banner-title-{{ ai_gen_id }} {
+    font-size: {{ section.settings.banner_title_size }}px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+  }
+
+  .ai-showcase-banner-subtitle-{{ ai_gen_id }} {
+    font-size: {{ section.settings.banner_subtitle_size }}px;
+    margin: 0 0 24px 0;
+    opacity: 0.9;
+    line-height: 1.4;
+  }
+
+  .ai-showcase-banner-button-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: {{ section.settings.banner_btn_color }};
+    color: {{ section.settings.banner_btn_text_color }};
+    text-decoration: none;
+    border-radius: {{ section.settings.banner_btn_radius }}px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+  }
+
+  .ai-showcase-banner-button-{{ ai_gen_id }}:hover {
+    background-color: {{ section.settings.banner_btn_hover_color }};
+  }
+
+  .ai-showcase-products-container-{{ ai_gen_id }} {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-showcase-products-slider-{{ ai_gen_id }} {
+    display: flex;
+    gap: {{ section.settings.product_gap }}px;
+    transition: transform 0.3s ease;overflow-x: auto;scroll-behavior: smooth;scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .ai-showcase-products-slider-{{ ai_gen_id }}::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }} {
+    flex: 0 0 {{ section.settings.product_width }}px;
+    background-color: {{ section.settings.card_bg_color }};
+    border-radius: {{ section.settings.card_border_radius }}px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;position: relative;
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }}:hover .ai-showcase-quick-view-btn-{{ ai_gen_id }} {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ai-showcase-product-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: {{ section.settings.product_image_height }}px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ai-showcase-product-image-{{ ai_gen_id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-showcase-product-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f8f8f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;}
+
+  .ai-showcase-product-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.5;
+  }
+
+  .ai-showcase-quick-view-btn-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: {{ section.settings.quick_view_btn_color }};
+    color: {{ section.settings.quick_view_btn_text_color }};
+    border: none;
+    border-radius: {{ section.settings.quick_view_btn_radius }}px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 2;
+    text-decoration: none;display: inline-block;
+  }
+
+  .ai-showcase-quick-view-btn-{{ ai_gen_id }}:hover {
+    background-color: {{ section.settings.quick_view_btn_hover_color }};
+  }
+
+  .ai-showcase-product-info-{{ ai_gen_id }} {
+    padding: 16px;
+  }
+
+  .ai-showcase-product-title-{{ ai_gen_id }} {
+    font-size: {{ section.settings.product_title_size }}px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: {{ section.settings.card_text_color }};
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ai-showcase-product-price-{{ ai_gen_id }} {
+    font-size: {{ section.settings.product_price_size }}px;
+    font-weight: 700;
+    color: {{ section.settings.card_price_color }};
+    margin: 0;}
+
+  .ai-showcase-product-link-{{ ai_gen_id }} {
+    text-decoration: none;
+    color: inherit;
+    display: block;}
+
+  .ai-showcase-add-to-cart-{{ ai_gen_id }} {
+    background-color: rgb(var(--color-button));
+    color: rgb(var(--color-button-text));
+    border: 0.1rem solid rgba(var(--color-button-border), .08);
+    border-radius: var(--radius-10);
+    padding: 1rem 3rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.35s ease;
+    width: 100%;
+    margin-top: 8px;
+    min-width: calc(10rem + 1px * 2);
+    min-height: calc(4.8rem + 1px * 2);
+    font-family: var(--font-body-family);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .ai-showcase-add-to-cart-{{ ai_gen_id }}:hover {
+    box-shadow: 0 3px 10px 0 rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .ai-showcase-add-to-cart-{{ ai_gen_id }}:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .ai-showcase-add-to-cart-{{ ai_gen_id }}:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 0.3rem rgb(var(--color-background)), 0 0 0 0.5rem rgba(var(--color-foreground), 0.5),
+      0 0 0.5rem 0.4rem rgba(var(--color-foreground), 0.3);
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-showcase-add-to-cart-{{ ai_gen_id }} {
+      border-radius: var(--radius-5);
+      padding: 1rem 2rem;
+    }
+  }
+
+  @media screen and (min-width: 992px) {
+    .ai-showcase-add-to-cart-{{ ai_gen_id }} {
+      padding: 1.5rem 5rem;
+      min-width: calc(12rem + 1px * 2);
+      min-height: 5.6rem;
+    }
+  }
+
+  .ai-showcase-add-to-cart-{{ ai_gen_id }} .loading__spinner {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .ai-showcase-add-to-cart-{{ ai_gen_id }} .loading__spinner .spinner {
+    width: fit-content;
+  }
+
+  .ai-showcase-add-to-cart-{{ ai_gen_id }} .loading__spinner .path {
+    stroke: rgb(var(--color-button-text));
+  }
+
+  .ai-showcase-add-to-cart-{{ ai_gen_id }}.loading {
+    color: transparent;
+    position: relative;
+  }
+
+  .ai-showcase-add-to-cart-{{ ai_gen_id }}.loading .loading__spinner {
+    display: flex;
+  }
+
+  .ai-showcase-add-to-cart-{{ ai_gen_id }} .loading__spinner {
+    display: none;
+  }
+
+  /* Quantity Input Styles for Showcase Slider */
+  .ai-showcase-product-card-{{ ai_gen_id }} .quantity-add__button {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }} .quantity {
+    margin: 0 !important;
+    display: none;
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }} .cart_qty-above-one .quantity {
+    display: flex;
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }} .cart_qty-above-one .ai-showcase-add-to-cart-{{ ai_gen_id }} {
+    display: none;
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }} .cart_qty-below-one .ai-showcase-add-to-cart-{{ ai_gen_id }} {
+    display: block;
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }} .quantity:before {
+    background: #d62c2c;
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }} .quantity__button {
+    width: 28px;
+    color: #fff;
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }} .cus-quantity-input {
+    display: flex;
+    align-items: center;
+    width: auto;
+    color: white;
+    font-weight: bold;
+    pointer-events: none;
+  }
+
+  .ai-showcase-product-card-{{ ai_gen_id }} .quantity__input {
+    min-width: 1rem;
+    width: 3rem;
+    max-width: 100%;
+    font-weight: bold;
+  }
+
+  /* Mobile styles for quantity input */
+  @media screen and (max-width: 749px) {
+    .ai-showcase-product-card-{{ ai_gen_id }} .quantity__button {
+      width: calc(2.6rem / var(--font-body-scale)) !important;
+    }
+  }
+
+  .ai-showcase-slider-controls-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .ai-showcase-slider-btn-{{ ai_gen_id }} {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: {{ section.settings.slider_btn_color }};
+    color: {{ section.settings.slider_btn_text_color }};
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+  }
+
+  .ai-showcase-slider-btn-{{ ai_gen_id }}:hover {
+    background-color: {{ section.settings.slider_btn_hover_color }};
+  }
+
+  .ai-showcase-slider-btn-{{ ai_gen_id }}:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ai-showcase-slider-dots-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .ai-showcase-slider-dot-{{ ai_gen_id }} {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background-color: #ccc;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .ai-showcase-slider-dot-{{ ai_gen_id }}.active {
+    background-color: {{ section.settings.slider_btn_color }};
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-product-showcase-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      padding: 20px 15px;
+    }
+
+    .ai-showcase-banner-{{ ai_gen_id }} {
+      min-height: 250px;
+      padding: 25px 20px;
+    }
+
+    .ai-showcase-banner-title-{{ ai_gen_id }} {
+      font-size: calc({{ section.settings.banner_title_size }}px * 0.8);
+    }
+
+    .ai-showcase-banner-subtitle-{{ ai_gen_id }} {
+      font-size: calc({{ section.settings.banner_subtitle_size }}px * 0.9);
+    }
+
+    .ai-showcase-product-card-{{ ai_gen_id }} {
+      flex: 0 0 {{ section.settings.product_width | times: 0.8 }}px;
+    }
+
+    .ai-showcase-product-image-{{ ai_gen_id }} {
+      height: {{ section.settings.product_image_height | times: 0.8 }}px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .ai-showcase-product-card-{{ ai_gen_id }} {
+      flex: 0 0 {{ section.settings.product_width | times: 0.7 }}px;
+    }
+
+    .ai-showcase-product-image-{{ ai_gen_id }} {
+      height: {{ section.settings.product_image_height | times: 0.7 }}px;
+    }
+  }
+  .desktop-show-atc-button {
+  display: inline;
+}
+.mobile-show-atc-button {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .desktop-show-atc-button {
+    display: none;
+  }
+  .mobile-show-atc-button {
+    display: inline;
+    font-size: 1.6rem;
+    font-weight: bold;
+  }
+}
+
+{% endstyle %}
+
+<product-showcase-slider-{{ ai_gen_id }} class="ai-product-showcase-{{ ai_gen_id }}" {{ section.shopify_attributes }}>
+  <div class="ai-showcase-banner-{{ ai_gen_id }}">
+    {% if section.settings.banner_image %}
+      <img
+        src="{{ section.settings.banner_image | image_url: width: 600}}"
+        alt="{{ section.settings.banner_image.alt | escape }}"
+        class="ai-showcase-banner-image-{{ ai_gen_id }}"
+        loading="lazy"
+        width="{{ section.settings.banner_image.width }}"
+        height="{{ section.settings.banner_image.height }}"
+      >
+    {% else %}
+      <div class="ai-showcase-banner-placeholder-{{ ai_gen_id }}">
+        {{ 'hero-apparel-1' | placeholder_svg_tag }}
+      </div>
+    {% endif %}<div class="ai-showcase-banner-content-{{ ai_gen_id }}">
+      {% if section.settings.banner_title != blank %}
+        <h2 class="ai-showcase-banner-title-{{ ai_gen_id }}">{{ section.settings.banner_title }}</h2>
+      {% endif %}
+
+      {% if section.settings.banner_subtitle != blank %}
+        <p class="ai-showcase-banner-subtitle-{{ ai_gen_id }}">{{ section.settings.banner_subtitle }}</p>
+      {% endif %}
+
+      {% if section.settings.banner_btn_link != blank %}
+        <a
+          href="{{ section.settings.banner_btn_link }}"
+          class="ai-showcase-banner-button-{{ ai_gen_id }}"
+        >
+          Shop Now
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ai-showcase-products-container-{{ ai_gen_id }}">
+    <div class="ai-showcase-products-slider-{{ ai_gen_id }}" data-slider>
+      {% assign product_limit = section.settings.products_count %}
+      {% for product in section.settings.featured_products limit: product_limit %}
+        <div class="ai-showcase-product-card-{{ ai_gen_id }}">
+          <div class="ai-showcase-product-image-{{ ai_gen_id }}">
+            {% if product.featured_image %}
+              <img
+                src="{{ product.featured_image | image_url: width: 400 }}"
+                alt="{{ product.featured_image.alt | escape }}"
+                loading="lazy"
+                width="400"
+                height="400"
+              >
+            {% else %}
+              <div class="ai-showcase-product-placeholder-{{ ai_gen_id }}">
+                {{ 'product-apparel-1' | placeholder_svg_tag }}
+              </div>
+            {% endif %}
+            <a href="{{ product.url }}" class="ai-showcase-quick-view-btn-{{ ai_gen_id }}">
+              Quick View
+            </a>
+          </div>
+
+          <div class="ai-showcase-product-info-{{ ai_gen_id }}">
+            <a href="{{ product.url }}" class="ai-showcase-product-link-{{ ai_gen_id }}">
+              <h3 class="ai-showcase-product-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+              <p class="ai-showcase-product-price-{{ ai_gen_id }}">{{ product.price | money }}</p>
+            </a>
+
+            {% if section.settings.show_add_to_cart %}
+  <product-form class="product-form" data-section-id="{{ section.id }}" data-product-id="{{ product.id }}">
+    {% form 'product',
+      product,
+      id: 'product-form-{{ section.id }}-{{ forloop.index }}',
+      class: 'form',
+      novalidate: 'novalidate',
+      data-type: 'add-to-cart-form'
+    %}
+      <input
+        type="hidden"
+        name="id"
+        value="{{ product.selected_or_first_available_variant.id }}"
+        {% unless product.selected_or_first_available_variant.available %}
+          disabled
+        {% endunless %}
+      >
+
+      <div class="product-form__buttons">
+        <button
+          id="ProductSubmitButton-{{ section.id }}-{{ forloop.index }}"
+          type="submit"
+          name="add"
+          class="product-form__submit button button--full-width button--primary"
+          {% unless product.selected_or_first_available_variant.available %}
+            disabled
+          {% endunless %}
+        >
+          <span class="desktop-show-atc-button">
+            {% if product.selected_or_first_available_variant.available %}
+              {{ 'products.product.add_to_cart' | t }}
+            {% else %}
+              {{ 'products.product.sold_out' | t }}
+            {% endif %}
+          </span>
+          <span class="mobile-show-atc-button">+</span>
+          {% render 'theme-icons', icon: 'loader' %}
+        </button>
+      </div>
+    {% endform %}
+  </product-form>
+{% endif %}
+
+          </div>
+        </div>
+      {% else %}
+        {% for i in (1..8) %}
+          <div class="ai-showcase-product-card-{{ ai_gen_id }}">
+            <div class="ai-showcase-product-image-{{ ai_gen_id }}">
+              <div class="ai-showcase-product-placeholder-{{ ai_gen_id }}">
+                {{ 'product-apparel-1' | placeholder_svg_tag }}
+              </div>
+              <a href="#" class="ai-showcase-quick-view-btn-{{ ai_gen_id }}">
+                Quick View
+              </a>
+            </div>
+
+            <div class="ai-showcase-product-info-{{ ai_gen_id }}">
+              <h3 class="ai-showcase-product-title-{{ ai_gen_id }}">نمونه محصول {{ i }}</h3>
+              <p class="ai-showcase-product-price-{{ ai_gen_id }}">$29.99</p>
+            </div>
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+
+    {% if section.settings.show_slider_controls %}
+      <div class="ai-showcase-slider-controls-{{ ai_gen_id }}">
+        <button class="ai-showcase-slider-btn-{{ ai_gen_id }}" data-prev aria-label="Previous">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6"></polyline>
+          </svg>
+        </button>
+        <button class="ai-showcase-slider-btn-{{ ai_gen_id }}" data-next aria-label="Next">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9,18 15,12 9,6"></polyline>
+          </svg>
+        </button>
+      </div>
+    {% endif %}
+
+    {% if section.settings.show_slider_dots %}
+      <div class="ai-showcase-slider-dots-{{ ai_gen_id }}" data-dots></div>
+    {% endif %}
+  </div>
+</product-showcase-slider-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class ProductShowcaseSlider{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.slider = this.querySelector('[data-slider]');
+        this.prevBtn = this.querySelector('[data-prev]');
+        this.nextBtn = this.querySelector('[data-next]');
+        this.dotsContainer = this.querySelector('[data-dots]');
+        this.currentIndex = 0;
+        this.cardWidth = {{ section.settings.product_width }} + {{ section.settings.product_gap }};
+        this.visibleCards = Math.floor(this.slider.parentElement.offsetWidth / this.cardWidth);
+        this.totalCards = this.slider.children.length;
+        this.maxIndex = Math.max(0, this.totalCards - this.visibleCards);}
+
+      connectedCallback() {
+        this.setupSlider();
+        this.setupEventListeners();
+        this.createDots();
+        this.updateSlider();
+      }
+
+      setupSlider() {
+        this.visibleCards = Math.floor(this.slider.parentElement.offsetWidth / this.cardWidth);
+        this.maxIndex = Math.max(0, this.totalCards - this.visibleCards);}
+
+      setupEventListeners() {
+        if (this.prevBtn) {
+          this.prevBtn.addEventListener('click', () => this.prev());
+        }
+
+        if (this.nextBtn) {
+          this.nextBtn.addEventListener('click', () => this.next());
+        }
+
+        window.addEventListener('resize', () => {
+          this.setupSlider();
+          this.createDots();
+          this.updateSlider();
+        });
+
+        let startX = 0;
+        let currentX = 0;
+        let isDragging = false;
+
+        this.slider.addEventListener('touchstart', (e) => {
+          startX = e.touches[0].clientX;
+          isDragging = true;
+        });
+
+        this.slider.addEventListener('touchmove', (e) => {
+          if (!isDragging) return;
+          currentX = e.touches[0].clientX;
+          e.preventDefault();
+        });
+
+        this.slider.addEventListener('touchend', () => {
+          if (!isDragging) return;
+          isDragging = false;
+          const diff = startX - currentX;
+          if (Math.abs(diff) > 50) {
+            if (diff > 0) {
+              this.next();
+            } else {
+              this.prev();
+            }
+          }
+        });
+      }
+
+      createDots() {
+        if (!this.dotsContainer) return;
+        
+        this.dotsContainer.innerHTML = '';
+        constdotsCount = this.maxIndex + 1;
+        
+        for (let i = 0; i < dotsCount; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'ai-showcase-slider-dot-{{ ai_gen_id }}';
+          dot.addEventListener('click', () => this.goToSlide(i));
+          this.dotsContainer.appendChild(dot);
+        }
+      }
+
+      prev() {
+        this.currentIndex = Math.max(0, this.currentIndex - 1);
+        this.updateSlider();
+      }
+
+      next() {
+        this.currentIndex = Math.min(this.maxIndex, this.currentIndex + 1);
+        this.updateSlider();
+      }
+
+      goToSlide(index) {
+        this.currentIndex = Math.max(0, Math.min(this.maxIndex, index));
+        this.updateSlider();
+      }
+
+      updateSlider() {
+        const translateX = -this.currentIndex * this.cardWidth;
+        this.slider.style.transform = `translateX(${translateX}px)`;
+
+        if (this.prevBtn) {
+          this.prevBtn.disabled = this.currentIndex === 0;
+        }
+
+        if (this.nextBtn) {
+          this.nextBtn.disabled = this.currentIndex === this.maxIndex;
+        }
+
+        if (this.dotsContainer) {
+          const dots = this.dotsContainer.querySelectorAll('.ai-showcase-slider-dot-{{ ai_gen_id }}');
+          dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === this.currentIndex);
+          });
+        }
+      }
+    }
+
+    customElements.define('product-showcase-slider-{{ ai_gen_id }}', ProductShowcaseSlider{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product Showcase",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner image"
+    },
+    {
+      "type": "text",
+      "id": "banner_title",
+      "label": "Banner title",
+      "default": "مجموعه ویژه"
+    },
+    {
+      "type": "textarea",
+      "id": "banner_subtitle",
+      "label": "Banner subtitle",
+      "default": "جدیدترین محصولات و تخفیف های ویژه را کشف کنید"
+    },
+    {
+      "type": "url",
+      "id": "banner_btn_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Banner Style"
+    },
+    {
+      "type": "color",
+      "id": "banner_bg_color",
+      "label": "Background color",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "color",
+      "id": "banner_text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "banner_btn_color",
+      "label": "Button color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "banner_btn_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "banner_btn_hover_color",
+      "label": "Button hover color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "banner_title_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "banner_subtitle_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "banner_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "banner_btn_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "product_list",
+      "id": "featured_products",
+      "label": "Featured products",
+      "limit": 12
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "label": "Number of products to show",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Product Card Settings"
+    },
+    {
+      "type": "range",
+      "id": "product_width",
+      "min": 180,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Product card width",
+      "default": 220
+    },
+    {
+      "type": "range",
+      "id": "product_image_height",
+      "min": 150,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Product image height",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "product_gap",
+      "min": 10,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Gap between products",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Product Card Style"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "card_price_color",
+      "label": "Price color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "product_title_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Product title size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "product_price_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Product price size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Quick View Button"
+    },
+    {
+      "type": "color",
+      "id": "quick_view_btn_color",
+      "label": "Quick view button color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "quick_view_btn_text_color",
+      "label": "Quick view button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "quick_view_btn_hover_color",
+      "label": "Quick view button hover color",
+      "default": "#333333"
+    },
+    {
+      "type": "range",
+      "id": "quick_view_btn_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Quick view button border radius",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Add to Cart Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_add_to_cart",
+      "label": "Show add to cart button",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Slider Controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_slider_controls",
+      "label": "Show navigation arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_slider_dots",
+      "label": "Show navigation dots",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "slider_btn_color",
+      "label": "Control button color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "slider_btn_text_color",
+      "label": "Control button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "slider_btn_hover_color",
+      "label": "Control button hover color",
+      "default": "#333333"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase"
+    }
+  ]
+}
+{% endschema %} 
+ 
